@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn - Aprenda Programação</title>
+    <style>
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Seções */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Seções de Linguagem */
+        .language-section {
+            background-color: white;
+        }
+
+        .language-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .language-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .language-info p {
+            margin-bottom: 1.5rem;
+        }
+
+        .language-features {
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            background-color: var(--light);
+            color: var(--secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            border-radius: 10px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-example pre {
+            margin: 0;
+        }
+
+        /* Comparação de Linguagens */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Recursos */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Navegação entre linguagens */
+        .language-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .lang-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: white;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .language-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .language-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .lang-btn {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+
+            section {
+                padding: 2.5rem 0;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Code<span>Learn</span></a>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#linguagens">Linguagens</a></li>
+                        <li><a href="#python">Python</a></li>
+                        <li><a href="#javascript">JavaScript</a></li>
+                        <li><a href="#java">Java</a></li>
+                        <li><a href="#csharp">C#</a></li>
+                        <li><a href="#recursos">Recursos</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Aprenda Programação de Forma Simples</h1>
+            <p>Descubra o mundo da programação com nossos tutoriais, exemplos práticos e recursos para dominar Python, JavaScript, Java, C# e muito mais.</p>
+            <a href="#linguagens" class="btn">Explorar Linguagens</a>
+            <a href="#recursos" class="btn btn-secondary">Ver Recursos</a>
+        </div>
+    </section>
+
+    <!-- Linguagens de Programação -->
+    <section id="linguagens">
+        <div class="container">
+            <div class="section-title">
+                <h2>Linguagens de Programação</h2>
+                <p>Explore as principais linguagens de programação e descubra qual é a ideal para seus objetivos.</p>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-img" style="background-color: #3776AB;">
+                        <i>Py</i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Python</h3>
+                        <p>Linguagem versátil e de fácil aprendizado, ideal para iniciantes e amplamente utilizada em ciência de dados, automação e desenvolvimento web.</p>
+                        <a href="#python" class="btn">Aprender Python</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-color: #F7DF1E;">
+                        <i>JS</i>
+                    </div>
+                    <div class="card-content">
+                        <h3>JavaScript</h3>
+                        <p>A linguagem da web, essencial para desenvolvimento front-end e cada vez mais utilizada no back-end com Node.js.</p>
+                        <a href="#javascript" class="btn">Aprender JavaScript</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-color: #007396;">
+                        <i>Ja</i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Java</h3>
+                        <p>Linguagem robusta e multiplataforma, muito utilizada em aplicações empresariais e desenvolvimento Android.</p>
+                        <a href="#java" class="btn">Aprender Java</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-color: #239120;">
+                        <i>C#</i>
+                    </div>
+                    <div class="card-content">
+                        <h3>C#</h3>
+                        <p>Linguagem da Microsoft, poderosa para desenvolvimento de aplicações desktop, web e jogos com Unity.</p>
+                        <a href="#csharp" class="btn">Aprender C#</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegação entre Seções de Linguagem -->
+    <div class="language-nav">
+        <button class="lang-btn active" onclick="showLanguage('python')">Python</button>
+        <button class="lang-btn" onclick="showLanguage('javascript')">JavaScript</button>
+        <button class="lang-btn" onclick="showLanguage('java')">Java</button>
+        <button class="lang-btn" onclick="showLanguage('csharp')">C#</button>
+    </div>
+
+    <!-- Seção Python -->
+    <section class="language-section" id="python">
+        <div class="container">
+            <div class="section-title">
+                <h2>Python - A Linguagem Versátil</h2>
+                <p>Descubra por que Python é uma das linguagens mais populares e versáteis do mundo.</p>
+            </div>
+            <div class="language-content">
+                <div class="language-info">
+                    <h3>Por que aprender Python?</h3>
+                    <p>Python é uma linguagem de programação de alto nível, interpretada e de propósito geral. Sua filosofia de design enfatiza a legibilidade do código com o uso de indentação significativa.</p>
+                    <p>É uma linguagem ideal para iniciantes devido à sua sintaxe clara e intuitiva, mas também é poderosa o suficiente para ser usada em grandes projetos por empresas como Google, NASA e Instagram.</p>
+                    
+                    <div class="language-features">
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-content">
+                                <h4>Fácil de Aprender</h4>
+                                <p>Sintaxe simples e legível que se assemelha ao inglês.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-content">
+                                <h4>Versátil</h4>
+                                <p>Usado em web development, data science, AI, automação e muito mais.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-content">
+                                <h4>Comunidade Ativa</h4>
+                                <p>Grande comunidade de desenvolvedores e vasta biblioteca de pacotes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="language-example">
+                    <h3>Exemplo de Código Python</h3>
+                    <div class="code-example">
+                        <pre>
+# Função para calcular o fatorial de um número
+def fatorial(n):
+    if n == 0:
+        return 1
+    else:
+        return n * fatorial(n-1)
+
+# Programa principal
+numero = 5
+resultado = fatorial(numero)
+print(f"O fatorial de {numero} é {resultado}")
+
+# Saída: O fatorial de 5 é 120</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção JavaScript -->
+    <section class="language-section" id="javascript" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>JavaScript - A Linguagem da Web</h2>
+                <p>Aprenda a linguagem que tornou a web interativa e dinâmica.</p>
+            </div>
+            <div class="language-content">
+                <div class="language-info">
+                    <h3>O Poder do JavaScript</h3>
+                    <p>JavaScript é uma linguagem de programação interpretada estruturada, de script em alto nível com tipagem dinâmica fraca e multiparadigma.</p>
+                    <p>Originalmente criada para rodar no navegador, hoje o JavaScript também é usado no servidor (Node.js), em aplicações móveis e desktop.</p>
+                    
+                    <div class="language-features">
+                        <div class="feature">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-content">
+                                <h4>Universalidade</h4>
+                                <p>Funciona em todos os navegadores e agora também no servidor.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🔄</div>
+                            <div class="feature-content">
+                                <h4>Assíncrono</h4>
+                                <p>Excelente para operações de I/O e aplicações em tempo real.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📚</div>
+                            <div class="feature-content">
+                                <h4>Ecossistema Rico</h4>
+                                <p>Milhares de bibliotecas e frameworks disponíveis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="language-example">
+                    <h3>Exemplo de Código JavaScript</h3>
+                    <div class="code-example">
+                        <pre>
+// Função para calcular Fibonacci
+function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+// Arrow function moderna
+const calcularFibonacci = (n) => {
+    let a = 0, b = 1;
+    for (let i = 2; i <= n; i++) {
+        [a, b] = [b, a + b];
+    }
+    return b;
+};
+
+// Usando a função
+console.log(`Fibonacci de 10: ${fibonacci(10)}`);
+
+// Trabalhando com arrays
+const numeros = [1, 2, 3, 4, 5];
+const dobrados = numeros.map(x => x * 2);
+console.log(dobrados); // [2, 4, 6, 8, 10]</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Java -->
+    <section class="language-section" id="java" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Java - Escreva Uma Vez, Execute em Qualquer Lugar</h2>
+                <p>A linguagem robusta que domina o mundo empresarial e mobile.</p>
+            </div>
+            <div class="language-content">
+                <div class="language-info">
+                    <h3>Java no Mundo Real</h3>
+                    <p>Java é uma linguagem de programação orientada a objetos desenvolvida na década de 90 por uma equipe de programadores chefiada por James Gosling, na empresa Sun Microsystems.</p>
+                    <p>É conhecida pelo princípio "Write Once, Run Anywhere" (escreva uma vez, execute em qualquer lugar), graças à Java Virtual Machine (JVM).</p>
+                    
+                    <div class="language-features">
+                        <div class="feature">
+                            <div class="feature-icon">🌍</div>
+                            <div class="feature-content">
+                                <h4>Multiplataforma</h4>
+                                <p>Execute o mesmo código em Windows, Linux, macOS sem modificações.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🏢</div>
+                            <div class="feature-content">
+                                <h4>Empresarial</h4>
+                                <p>Amplamente utilizada em sistemas corporativos e bancários.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📱</div>
+                            <div class="feature-content">
+                                <h4>Android</h4>
+                                <p>Linguagem oficial para desenvolvimento Android nativo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="language-example">
+                    <h3>Exemplo de Código Java</h3>
+                    <div class="code-example">
+                        <pre>
+// Classe principal
+public class Calculadora {
+    
+    // Método para calcular potência
+    public static double potencia(double base, double expoente) {
+        return Math.pow(base, expoente);
+    }
+    
+    // Método principal
+    public static void main(String[] args) {
+        // Calculando 2 elevado a 10
+        double resultado = potencia(2, 10);
+        System.out.println("2 elevado a 10 é: " + resultado);
+        
+        // Trabalhando com listas
+        List&lt;String&gt; frutas = Arrays.asList("Maçã", "Banana", "Laranja");
+        
+        // Usando stream API (Java 8+)
+        frutas.stream()
+              .filter(fruta -> fruta.startsWith("B"))
+              .forEach(System.out::println);
+    }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção C# -->
+    <section class="language-section" id="csharp" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>C# - A Linguagem da Microsoft</h2>
+                <p>Desenvolva aplicações Windows, web e jogos com uma linguagem moderna e poderosa.</p>
+            </div>
+            <div class="language-content">
+                <div class="language-info">
+                    <h3>C# e o Ecossistema .NET</h3>
+                    <p>C# (pronuncia-se "C Sharp") é uma linguagem de programação moderna, orientada a objeto e de tipo seguro. Ela permite que os desenvolvedores criem muitos tipos de aplicativos seguros e robustos que são executados no .NET.</p>
+                    <p>É amplamente utilizada para desenvolvimento de aplicações Windows, web com ASP.NET, e jogos com a Unity Engine.</p>
+                    
+                    <div class="language-features">
+                        <div class="feature">
+                            <div class="feature-icon">🪟</div>
+                            <div class="feature-content">
+                                <h4>Ecossistema Microsoft</h4>
+                                <p>Integração perfeita com produtos e serviços Microsoft.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🎮</div>
+                            <div class="feature-content">
+                                <h4>Desenvolvimento de Jogos</h4>
+                                <p>Linguagem principal para desenvolvimento na Unity Engine.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-content">
+                                <h4>Alto Desempenho</h4>
+                                <p>Compilada e otimizada para performance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="language-example">
+                    <h3>Exemplo de Código C#</h3>
+                    <div class="code-example">
+                        <pre>
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace ExemplosCSharp
+{
+    class Program
+    {
+        // Método para verificar número primo
+        static bool EhPrimo(int numero)
+        {
+            if (numero <= 1) return false;
+            if (numero == 2) return true;
+            if (numero % 2 == 0) return false;
+            
+            var limite = (int)Math.Sqrt(numero);
+            for (int i = 3; i <= limite; i += 2)
+                if (numero % i == 0)
+                    return false;
+                    
+            return true;
+        }
+        
+        static void Main(string[] args)
+        {
+            // Encontrar números primos até 50
+            var primos = Enumerable.Range(1, 50)
+                                  .Where(EhPrimo)
+                                  .ToList();
+            
+            Console.WriteLine("Números primos até 50:");
+            foreach (var primo in primos)
+            {
+                Console.Write($"{primo} ");
+            }
+            
+            // Trabalhando com LINQ
+            var numeros = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            var paresAoQuadrado = from n in numeros
+                                 where n % 2 == 0
+                                 select n * n;
+            
+            Console.WriteLine("\n\nNúmeros pares ao quadrado:");
+            foreach (var num in paresAoQuadrado)
+            {
+                Console.Write($"{num} ");
+            }
+        }
+    }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparação de Linguagens -->
+    <section id="comparacao">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comparação entre Linguagens</h2>
+                <p>Entenda as diferenças entre as principais linguagens de programação.</p>
+            </div>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Linguagem</th>
+                        <th>Dificuldade</th>
+                        <th>Aplicações Principais</th>
+                        <th>Salário Médio (Brasil)</th>
+                        <th>Empresas que Usam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Python</td>
+                        <td>Fácil</td>
+                        <td>Web, Data Science, IA, Automação</td>
+                        <td>R$ 6.500</td>
+                        <td>Google, Instagram, Netflix</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Médio</td>
+                        <td>Web Development, Apps Móveis</td>
+                        <td>R$ 6.200</td>
+                        <td>Facebook, Google, Netflix</td>
+                    </tr>
+                    <tr>
+                        <td>Java</td>
+                        <td>Médio</td>
+                        <td>Enterprise Apps, Android, Bancos</td>
+                        <td>R$ 7.000</td>
+                        <td>Amazon, Uber, Netflix</td>
+                    </tr>
+                    <tr>
+                        <td>C#</td>
+                        <td>Médio</td>
+                        <td>Windows Apps, Games (Unity), Web</td>
+                        <td>R$ 6.800</td>
+                        <td>Microsoft, Stack Overflow, Unity</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Recursos -->
+    <section id="recursos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recursos para Aprender</h2>
+                <p>Encontre materiais, cursos e ferramentas para acelerar seu aprendizado em todas as linguagens.</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3>Documentação</h3>
+                    <p>Acesse a documentação oficial das linguagens para referência completa.</p>
+                    <div class="resource-links">
+                        <a href="#">Python Docs</a> | 
+                        <a href="#">MDN Web Docs</a> | 
+                        <a href="#">Java Docs</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <h3>Videoaulas</h3>
+                    <p>Aprenda com tutoriais em vídeo para todos os níveis de conhecimento.</p>
+                    <div class="resource-links">
+                        <a href="#">Python Tutorials</a> | 
+                        <a href="#">JavaScript Course</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <h3>Ambientes Online</h3>
+                    <p>Pratique código diretamente no navegador sem instalação.</p>
+                    <div class="resource-links">
+                        <a href="#">Replit</a> | 
+                        <a href="#">CodePen</a> | 
+                        <a href="#">JDoodle</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">📝</div>
+                    <h3>Exercícios</h3>
+                    <p>Desafios práticos para consolidar seu conhecimento.</p>
+                    <div class="resource-links">
+                        <a href="#">HackerRank</a> | 
+                        <a href="#">LeetCode</a> | 
+                        <a href="#">Exercism</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CodeLearn</h3>
+                    <p>Ensinando programação de forma acessível para todos.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Linguagens</h3>
+                    <ul>
+                        <li><a href="#python">Python</a></li>
+                        <li><a href="#javascript">JavaScript</a></li>
+                        <li><a href="#java">Java</a></li>
+                        <li><a href="#csharp">C#</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Documentação</a></li>
+                        <li><a href="#">Tutoriais</a></li>
+                        <li><a href="#">Exercícios</a></li>
+                        <li><a href="#">Comunidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Suporte</a></li>
+                        <li><a href="#">Contribuir</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CodeLearn. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Fechar menu mobile após clicar em um link
+                    document.querySelector('nav ul').classList.remove('show');
+                }
+            });
+        });
+
+        // Navegação entre linguagens
+        function showLanguage(language) {
+            // Esconder todas as seções de linguagem
+            document.querySelectorAll('.language-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Mostrar a seção selecionada
+            document.getElementById(language).style.display = 'block';
+            
+            // Atualizar botões ativos
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll para a seção
+            document.getElementById(language).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Mostrar Python por padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            showLanguage('python');
+        });
+    </script>
+</body>
+</html>
